@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Form + To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">My Demo</div>
+    <nav class="nav">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul id="menu" class="menu">
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#todo">To-Do</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- Left column -->
+    <section id="contact" class="card">
+      <h2>Contact Us</h2>
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" required />
+          <p class="error" id="nameError" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required />
+          <p class="error" id="emailError" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="message">Message <span class="req">*</span></label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <p class="error" id="messageError" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Right column -->
+    <section id="todo" class="card">
+      <h2>To-Do List</h2>
+      <form id="todoForm" class="todo-form">
+        <input type="text" id="todoInput" placeholder="Add a new task…" aria-label="New task" />
+        <button type="submit" class="btn">Add</button>
+      </form>
+
+      <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+      <div class="todo-actions">
+        <button id="clearCompleted" class="btn btn-ghost">Clear Completed</button>
+        <button id="clearAll" class="btn btn-ghost">Clear All</button>
+      </div>
+    </section>
+
+    <!-- Full-width area -->
+    <section id="about" class="card card--full">
+      <h2>About This Page</h2>
+      <p>
+        The header uses <strong>Flexbox</strong>, the main area uses a responsive
+        <strong>CSS Grid</strong>, the form is styled with CSS and validated with
+        <strong>JavaScript</strong>, and the To-Do list demonstrates DOM manipulation.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 Demo</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
